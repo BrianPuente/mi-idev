@@ -7,6 +7,7 @@ import Registro from './pages/Registro.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 import NuevaIdea from './pages/NuevaIdea.jsx'
 import MisIdeas from './pages/MisIdeas.jsx'
+import Unirse from './pages/Unirse.jsx'
 import IdeaDetalle from './pages/IdeaDetalle.jsx'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route element={<RutaProtegida />}>
           <Route path="nueva" element={<NuevaIdea />} />
           <Route path="mis-ideas" element={<MisIdeas />} />
+          <Route path="unirse/:codigo" element={<Unirse />} />
         </Route>
         <Route path="*" element={<NoEncontrado />} />
       </Route>

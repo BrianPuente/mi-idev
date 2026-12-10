@@ -8,6 +8,9 @@ import { Alerta, CargandoPagina } from '../components/ui/index.jsx'
 import Certificado from '../components/Certificado.jsx'
 import BotonVoto from '../components/BotonVoto.jsx'
 import Aportes from '../components/Aportes.jsx'
+import InvitarPanel from '../components/InvitarPanel.jsx'
+import Colaboradores from '../components/Colaboradores.jsx'
+import PanelAutor from '../components/PanelAutor.jsx'
 import { InsigniasCategorias, InsigniaVisibilidad } from '../components/IdeaCard.jsx'
 import { Github } from '../components/Iconos.jsx'
 
@@ -80,13 +83,13 @@ function IdeaDetalle({ id }) {
           <Certificado idea={idea} destacado />
         </>
       )}
-      {aviso.unido && (
+      {aviso.unido && !esAutor && (
         <Alerta tipo="exito">
           <strong>¡Listo!</strong> Ahora colaboras en «{idea.titulo}».
         </Alerta>
       )}
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_20rem]">
+      <div className={userId ? 'grid gap-8 lg:grid-cols-[1fr_20rem]' : ''}>
         <article className="min-w-0">
           <div className="flex flex-wrap gap-1.5">
             <InsigniaVisibilidad publica={idea.es_publica} />
@@ -125,7 +128,13 @@ function IdeaDetalle({ id }) {
           <Aportes idea={idea} />
         </article>
 
-        <aside className="space-y-4">{/* Fases 5–6: invitar, equipo y ajustes del autor */}</aside>
+        {userId && (
+          <aside className="space-y-4">
+            {esAutor && <InvitarPanel idea={idea} />}
+            <Colaboradores idea={idea} />
+            {esAutor && <PanelAutor idea={idea} onActualizada={recargar} />}
+          </aside>
+        )}
       </div>
     </div>
   )
