@@ -20,3 +20,10 @@ body {
 ::selection {
   @apply bg-violet-500/40;
 }
+
+@layer base {
+  button:not(:disabled),
+  [role="button"] {
+    cursor: pointer;
+  }
+}
