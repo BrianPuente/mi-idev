@@ -6,6 +6,8 @@ import { fechaLarga, fechaRelativa } from '../lib/formato.js'
 import { useAuth } from '../context/AuthContext.jsx'
 import { Alerta, CargandoPagina } from '../components/ui/index.jsx'
 import Certificado from '../components/Certificado.jsx'
+import BotonVoto from '../components/BotonVoto.jsx'
+import Aportes from '../components/Aportes.jsx'
 import { InsigniasCategorias, InsigniaVisibilidad } from '../components/IdeaCard.jsx'
 import { Github } from '../components/Iconos.jsx'
 
@@ -92,6 +94,7 @@ function IdeaDetalle({ id }) {
           </div>
 
           <div className="mt-4 flex items-start gap-4">
+            <BotonVoto idea={idea} />
             <div className="min-w-0">
               <h1 className="text-2xl font-bold tracking-tight break-words sm:text-3xl">{idea.titulo}</h1>
               <p className="mt-2 text-sm text-zinc-500">
@@ -118,6 +121,8 @@ function IdeaDetalle({ id }) {
           )}
 
           {!aviso.creada && <Certificado idea={idea} className="mt-8" />}
+
+          <Aportes idea={idea} />
         </article>
 
         <aside className="space-y-4">{/* Fases 5–6: invitar, equipo y ajustes del autor */}</aside>
