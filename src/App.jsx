@@ -6,16 +6,8 @@ import Login from './pages/Login.jsx'
 import Registro from './pages/Registro.jsx'
 import NoEncontrado from './pages/NoEncontrado.jsx'
 import NuevaIdea from './pages/NuevaIdea.jsx'
+import MisIdeas from './pages/MisIdeas.jsx'
 import IdeaDetalle from './pages/IdeaDetalle.jsx'
-
-function Proximamente({ titulo }) {
-  return (
-    <div>
-      <h1 className="text-2xl font-bold">{titulo}</h1>
-      <p className="mt-2 text-zinc-500">Próximamente…</p>
-    </div>
-  )
-}
 
 export default function App() {
   return (
@@ -27,7 +19,7 @@ export default function App() {
         <Route path="idea/:id" element={<IdeaDetalle />} />
         <Route element={<RutaProtegida />}>
           <Route path="nueva" element={<NuevaIdea />} />
-          <Route path="mis-ideas" element={<Proximamente titulo="Mis ideas" />} />
+          <Route path="mis-ideas" element={<MisIdeas />} />
         </Route>
         <Route path="*" element={<NoEncontrado />} />
       </Route>
